@@ -19,6 +19,27 @@ export async function getTasks(token) {
     return { success: false, error };
   }
 }
+export async function getMyTasks(token) {
+  try {
+    const response = await fetch("http://127.0.0.1:8000/api/v1/tasks/my-tasks", {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+
+    const data = await response.json();
+    if (!response.ok) {
+      console.error("Get tasks failed:", data);
+      return { success: false, data };
+    }
+    console.log("Tasks fetched successfully:", data);
+    return { success: true, data };
+  } catch (error) {
+    console.error("Network or other error:", error);
+    return { success: false, error };
+  }
+}
 
 export async function createTask(token, assigned_user_id, description) {
   try {

@@ -1,5 +1,5 @@
-import { getTasksLogic } from "../task.js";
-export function renderKabanBoard() {
+import { getMyTasksLogic, getTasksLogic } from "../task.js";
+export function renderKabanBoard(type) {
   const boardContainer = document.getElementById("Kanban-board");
   boardContainer.innerHTML = `
     <div class="flex gap-6 min-h-full">
@@ -43,7 +43,11 @@ export function renderKabanBoard() {
         <div id="done-column" class="flex flex-col gap-4 min-h-[150px]"></div>
       </div>
       </div>`;
-    
-    // Kick off the data fetching
+
+  // Kick off the data fetching
+  if (type === "all") {
     getTasksLogic();
+  } else {
+    getMyTasksLogic();
+  }
 }

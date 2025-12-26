@@ -2,6 +2,6 @@ import { renderAside } from "../scripts/components/aside.js";
 import { initializeModalLogic} from "../scripts/modal.js";
 import { renderKabanBoard } from "../scripts/components/kaban.js";
 
-renderAside();
+renderAside("dashboard");
 initializeModalLogic();
-renderKabanBoard();
+renderKabanBoard("all");

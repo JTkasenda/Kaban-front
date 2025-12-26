@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ProTasks | Kanban Board</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/style.css" />
+  </head>
+  <body
+    class="bg-slate-50 text-slate-900 antialiased flex h-screen overflow-hidden"
+  >
+    <!-- Sidebar -->
+    <aside
+      id="aside"
+      class="w-64 bg-white border-r border-slate-200 flex flex-col hidden md:flex"
+    ></aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header
+        class="h-16 bg-white border-b border-slate-200 px-6 flex items-center justify-between flex-shrink-0"
+      >
+        <div class="flex items-center gap-4">
+          <button class="md:hidden p-2 text-slate-400">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+          <h1 class="text-lg font-bold text-slate-800">Tasks</h1>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <button
+            id="add-task-btn"
+            class="bg-indigo-600 text-white px-5 py-2.5 rounded-xl text-sm font-bold hover:bg-indigo-700 transition-all flex items-center gap-2 shadow-lg shadow-indigo-100"
+          >
+            <i data-lucide="plus" class="w-4 h-4"></i> Add Task
+          </button>
+          <button
+            class="p-2 text-slate-400 hover:text-indigo-600 transition-colors relative"
+          >
+            <i data-lucide="message-square-text" class="w-6 h-6"></i>
+            <span
+              class="absolute top-2 right-2 w-2 h-2 bg-rose-500 rounded-full border-2 border-white"
+            ></span>
+          </button>
+          <button
+            class="p-2 text-slate-400 hover:text-indigo-600 transition-colors relative"
+          >
+            <i data-lucide="bell" class="w-6 h-6"></i>
+            <span
+              class="absolute top-2 right-2 w-2 h-2 bg-rose-500 rounded-full border-2 border-white"
+            ></span>
+          </button>
+          <div
+            class="w-10 h-10 rounded-xl bg-slate-100 overflow-hidden border border-slate-200 cursor-pointer"
+          >
+            <img src="https://i.pravatar.cc/100?u=9" alt="Profile" />
+          </div>
+        </div>
+      </header>
+
+      <!-- Board Toolbar -->
+      <div
+        class="p-3 bg-white border-b border-slate-100 flex items-center justify-between"
+      >
+        <div
+          class="flex items-center gap-2 p-1 bg-slate-50 rounded-xl border border-slate-100"
+        >
+          <button
+            class="flex items-center px-4 py-2 text-slate-400 text-xs font-bold rounded-lg hover:text-indigo-600 transition-all"
+          >
+            <i data-lucide="table" class="w-4 h-4 mr-2"></i> Table
+          </button>
+          <button
+            class="flex items-center px-4 py-2 text-slate-400 text-xs font-bold rounded-lg hover:text-indigo-600 transition-all"
+          >
+            <i data-lucide="list" class="w-4 h-4 mr-2"></i> List View
+          </button>
+          <button
+            class="flex items-center px-4 py-2 bg-white text-indigo-600 text-xs font-bold rounded-lg shadow-sm border border-slate-100"
+          >
+            <i data-lucide="trello" class="w-4 h-4 mr-2"></i> Kanban
+          </button>
+        </div>
+      </div>
+
+      <!-- Kanban Board Area -->
+      <div
+        id="Kanban-board"
+        class="flex-1 overflow-x-auto p-6 custom-scrollbar bg-slate-50/50"
+      ></div>
+    </main>
+
+    <!-- CREATE TASK MODAL -->
+    <div
+      id="task-modal"
+      class="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-slate-900/40 backdrop-blur-sm modal-overlay modal-hidden"
+    ></div>
+
+    <script>
+      lucide.createIcons();
+    </script>
+    <script type="module" src="./views/my-tasks.js"></script>
+    <script type="module" src="./scripts/task.js"></script>
+  </body>
+</html>
